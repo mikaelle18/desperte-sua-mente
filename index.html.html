@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desperte Sua Mente — O Guia Completo de Inteligência Artificial</title>
+<meta name="description" content="O guia completo de IA para quem quer entender de verdade — não só usar. 8 capítulos + 40 prompts prontos. R$19,90 com acesso imediato.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #080809;
+  --paper:  #f5f0e8;
+  --cream:  #ede7d3;
+  --gold:   #d4920e;
+  --gold2:  #f0b832;
+  --gold-dim: rgba(212,146,14,0.15);
+  --teal:   #0a9b82;
+  --rust:   #b83a2a;
+  --gray:   #18181c;
+  --gray2:  #222228;
+  --muted:  #6a6870;
+  --line:   rgba(255,255,255,0.07);
+  --line2:  rgba(212,146,14,0.2);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ── UTILITÁRIOS ── */
+.container { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+.gold { color: var(--gold2); }
+.mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────
+   BARRA FLUTUANTE DE CTA
+───────────────────────────────────────── */
+.sticky-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(8,8,9,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line2);
+  padding: 12px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  transform: translateY(-100%);
+  transition: transform .4s ease;
+}
+.sticky-bar.visible { transform: translateY(0); }
+.sticky-bar .brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 3px; color: var(--gold2);
+}
+.sticky-bar .cta-mini {
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 2px;
+  padding: 8px 24px; border: none; cursor: pointer;
+  transition: background .2s;
+}
+.sticky-bar .cta-mini:hover { background: var(--gold2); }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 100px 0 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(212,146,14,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(10,155,130,0.07) 0%, transparent 55%),
+    var(--ink);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.028;
+  background-image:
+    linear-gradient(rgba(212,146,14,.9) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,146,14,.9) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-noise {
+  position: absolute; inset: 0; opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+.hero-line-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--teal), var(--gold), transparent);
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold2);
+  border: 1px solid rgba(212,146,14,0.3);
+  padding: 6px 16px; margin-bottom: 36px;
+  animation: fadeUp .7s ease both;
+}
+.hero-eyebrow::before { content: '✦'; font-size: 8px; }
+
+.hero-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 11vw, 128px);
+  line-height: .88; letter-spacing: 2px;
+  color: var(--paper);
+  animation: fadeUp .75s ease .1s both;
+}
+.hero-headline .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--gold);
+}
+.hero-headline .gold-word { color: var(--gold2); }
+
+.hero-sub {
+  font-family: 'Lora', serif;
+  font-size: clamp(17px, 2.2vw, 21px);
+  color: rgba(245,240,232,0.6);
+  max-width: 580px;
+  margin: 28px 0 0;
+  font-style: italic;
+  line-height: 1.65;
+  animation: fadeUp .75s ease .2s both;
+}
+
+.hero-divider {
+  width: 64px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 36px 0;
+  animation: fadeUp .75s ease .3s both;
+}
+
+.hero-proof {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  animation: fadeUp .75s ease .35s both;
+}
+.hero-proof-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+}
+.hero-proof-item::before { content: '✓'; color: var(--teal); font-size: 12px; }
+
+.hero-cta-block {
+  margin-top: 48px;
+  animation: fadeUp .75s ease .4s both;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 3px;
+  padding: 18px 48px;
+  border: none; cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform .5s;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,146,14,0.3); }
+.btn-primary:hover::after { transform: translateX(100%); }
+
+.btn-sub {
+  display: block; margin-top: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(245,240,232,0.2);
+  animation: bounce 2s ease infinite;
+}
+.hero-scroll::after {
+  content: '↓';
+  font-size: 16px; color: var(--gold);
+  animation: bounce 2s ease infinite .5s;
+}
+
+/* ─────────────────────────────────────────
+   PROBLEMA
+───────────────────────────────────────── */
+.problem { background: #0c0c10; padding: 96px 0; }
+
+.problem-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-style: italic; font-weight: 700;
+  line-height: 1.3; color: var(--paper);
+  padding-left: 24px;
+  border-left: 3px solid var(--gold);
+  margin-bottom: 48px;
+}
+.problem-quote em { color: var(--gold2); font-style: normal; }
+
+.problem-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  margin-top: 48px;
+}
+.problem-card {
+  background: var(--gray); padding: 32px;
+  border-top: 2px solid var(--rust);
+}
+.problem-card .icon { font-size: 28px; margin-bottom: 14px; display: block; }
+.problem-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--paper); margin-bottom: 10px;
+}
+.problem-card p { font-size: 14.5px; color: rgba(245,240,232,0.55); line-height: 1.7; }
+
+/* ─────────────────────────────────────────
+   SOLUÇÃO / APRESENTAÇÃO
+───────────────────────────────────────── */
+.solution { padding: 96px 0; background: var(--ink); }
+
+.solution-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.solution-label::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--line2); }
+
+.solution-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: .9; color: var(--paper);
+  margin-bottom: 32px;
+}
+.solution-headline em { color: var(--gold2); font-style: normal; }
+
+.solution-body {
+  font-size: 17px; color: rgba(245,240,232,0.7);
+  line-height: 1.85; max-width: 640px;
+}
+.solution-body strong { color: var(--paper); }
+.solution-body p + p { margin-top: 20px; }
+
+.book-mockup {
+  background: linear-gradient(135deg, #1a1810 0%, #0f0e0b 100%);
+  border: 1px solid var(--line2);
+  padding: 40px 32px;
+  position: relative; overflow: hidden;
+  margin-top: 56px;
+}
+.book-mockup::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+}
+.book-mockup-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-style: italic; font-weight: 900;
+  color: var(--paper); margin-bottom: 6px;
+}
+.book-mockup-title em { color: var(--gold2); font-style: normal; }
+.book-mockup-sub {
+  font-size: 13px; color: rgba(245,240,232,0.4);
+  margin-bottom: 28px; font-style: italic;
+}
+.book-chapters {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.book-chapter {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border-left: 2px solid rgba(212,146,14,0.3);
+}
+.book-chapter-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--gold);
+  letter-spacing: 2px; flex-shrink: 0; margin-top: 2px;
+}
+.book-chapter-title {
+  font-size: 13px; color: rgba(245,240,232,0.7); line-height: 1.4;
+}
+
+/* ─────────────────────────────────────────
+   O QUE VOCÊ VAI APRENDER
+───────────────────────────────────────── */
+.learn { background: #0c0c10; padding: 96px 0; }
+
+.learn-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px; margin-top: 48px;
+}
+.learn-card {
+  background: var(--gray2); padding: 32px 28px;
+  transition: transform .3s, background .3s;
+  position: relative;
+}
+.learn-card:hover { background: #2a2a32; transform: translateY(-4px); }
+.learn-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s;
+}
+.learn-card:hover::after { transform: scaleX(1); }
+.learn-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+.learn-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--paper); margin-bottom: 10px;
+}
+.learn-desc { font-size: 13.5px; color: rgba(245,240,232,0.5); line-height: 1.7; }
+
+/* ─────────────────────────────────────────
+   PULL QUOTE
+───────────────────────────────────────── */
+.pull-quote {
+  background: var(--gold);
+  padding: 72px 28px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.pull-quote::before {
+  content: '\201C';
+  font-family: 'Playfair Display', serif;
+  font-size: 200px; line-height: 1;
+  color: rgba(8,8,9,0.12);
+  position: absolute; top: -20px; left: 20px;
+}
+.pull-quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-style: italic; font-weight: 700;
+  color: var(--ink); line-height: 1.35;
+  position: relative; z-index: 1;
+  max-width: 700px; margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────
+   BÔNUS
+───────────────────────────────────────── */
+.bonus { background: #0a0a0d; padding: 96px 0; }
+
+.bonus-block {
+  background: var(--gray); padding: 48px;
+  border: 1px solid var(--line2);
+  position: relative; overflow: hidden;
+  margin-bottom: 20px;
+}
+.bonus-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+  background: var(--gold);
+}
+.bonus-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; display: block;
+}
+.bonus-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 900;
+  color: var(--paper); margin-bottom: 12px;
+}
+.bonus-title em { color: var(--gold2); font-style: normal; }
+.bonus-desc { font-size: 15px; color: rgba(245,240,232,0.6); line-height: 1.7; max-width: 600px; }
+
+.bonus-profiles {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+}
+.bonus-profile {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 5px 12px;
+}
+
+/* ─────────────────────────────────────────
+   PARA QUEM É
+───────────────────────────────────────── */
+.for-who { background: var(--ink); padding: 96px 0; }
+
+.for-who-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px;
+}
+.for-item {
+  background: var(--gray2); padding: 28px 24px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.for-icon { font-size: 24px; flex-shrink: 0; }
+.for-text h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--paper); margin-bottom: 6px;
+}
+.for-text p { font-size: 13.5px; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+.not-for {
+  margin-top: 48px;
+  background: rgba(184,58,42,0.08);
+  border: 1px solid rgba(184,58,42,0.2);
+  padding: 28px 32px;
+}
+.not-for h3 {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--rust); margin-bottom: 14px;
+}
+.not-for ul { list-style: none; }
+.not-for ul li {
+  font-size: 14px; color: rgba(245,240,232,0.45);
+  padding: 6px 0; padding-left: 20px; position: relative;
+}
+.not-for ul li::before { content: '✕'; position: absolute; left: 0; color: var(--rust); font-size: 11px; }
+
+/* ─────────────────────────────────────────
+   DIFERENCIAL
+───────────────────────────────────────── */
+.diferencial { background: #0c0c10; padding: 96px 0; }
+
+.comp-table { margin-top: 48px; border-collapse: collapse; width: 100%; }
+.comp-table th, .comp-table td {
+  padding: 16px 20px; text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.comp-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); background: var(--gray);
+}
+.comp-table th:last-child { color: var(--gold); }
+.comp-table td:first-child { color: rgba(245,240,232,0.6); }
+.comp-table td:nth-child(2) { color: rgba(245,240,232,0.3); }
+.comp-table td:last-child { color: var(--gold2); font-weight: 600; }
+.check { color: var(--teal); }
+.cross { color: var(--rust); }
+
+/* ─────────────────────────────────────────
+   OFERTA / PREÇO
+───────────────────────────────────────── */
+.offer { background: var(--ink); padding: 96px 0; }
+
+.offer-box {
+  background: linear-gradient(135deg, #161410 0%, #0f0e0b 100%);
+  border: 1px solid var(--line2);
+  padding: 64px 56px;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.offer-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,146,14,0.1) 0%, transparent 60%);
+}
+.offer-box-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--teal), var(--gold), transparent);
+}
+.offer-content { position: relative; z-index: 1; }
+
+.offer-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px; display: block;
+}
+.offer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-style: italic; font-weight: 900;
+  color: var(--paper); margin-bottom: 40px; line-height: 1.2;
+}
+.offer-title em { color: var(--gold2); font-style: normal; }
+
+.offer-includes {
+  display: flex; flex-direction: column; gap: 12px;
+  text-align: left; max-width: 440px; margin: 0 auto 40px;
+}
+.offer-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+}
+.offer-item-icon { font-size: 20px; flex-shrink: 0; }
+.offer-item-text { font-size: 15px; color: rgba(245,240,232,0.8); }
+.offer-item-text strong { color: var(--paper); display: block; margin-bottom: 2px; }
+.offer-item-text span { font-size: 12px; color: rgba(245,240,232,0.4); }
+
+.price-block { margin-bottom: 36px; }
+.price-was {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px; letter-spacing: 2px;
+  color: rgba(245,240,232,0.3);
+  text-decoration: line-through; display: block;
+  margin-bottom: 4px;
+}
+.price-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 10vw, 104px);
+  color: var(--gold2); line-height: 1;
+  display: block;
+  text-shadow: 0 0 60px rgba(212,146,14,0.3);
+}
+.price-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.35); margin-top: 6px; display: block;
+}
+
+.btn-offer {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 4px;
+  padding: 20px 64px;
+  border: none; cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+  position: relative; overflow: hidden;
+}
+.btn-offer:hover { background: var(--gold2); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(212,146,14,0.35); }
+
+.offer-guarantee {
+  margin-top: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+}
+.offer-guarantee::before { content: '🛡️'; font-size: 14px; }
+
+.offer-platforms {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-top: 20px; flex-wrap: wrap;
+}
+.platform-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.25);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 5px 14px;
+}
+
+/* ─────────────────────────────────────────
+   GARANTIA
+───────────────────────────────────────── */
+.guarantee { background: #0c0c10; padding: 80px 0; }
+
+.guarantee-inner {
+  background: var(--gray2);
+  border: 1px solid rgba(10,155,130,0.25);
+  border-left: 4px solid var(--teal);
+  padding: 48px;
+  display: flex; gap: 32px; align-items: flex-start;
+}
+.guarantee-icon { font-size: 56px; flex-shrink: 0; }
+.guarantee-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 900;
+  color: var(--paper); margin-bottom: 14px;
+}
+.guarantee-text h2 em { color: var(--teal); font-style: normal; }
+.guarantee-text p {
+  font-size: 15.5px; color: rgba(245,240,232,0.65); line-height: 1.75;
+}
+.guarantee-text p strong { color: var(--paper); }
+
+/* ─────────────────────────────────────────
+   FAQ
+───────────────────────────────────────── */
+.faq { background: var(--ink); padding: 96px 0; }
+
+.faq-list { margin-top: 48px; }
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.faq-q {
+  padding: 22px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--paper); line-height: 1.3;
+  list-style: none;
+}
+.faq-q::after {
+  content: '+';
+  font-family: 'DM Mono', monospace;
+  font-size: 20px; color: var(--gold);
+  flex-shrink: 0; margin-left: 16px;
+  transition: transform .3s;
+}
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s ease, padding .4s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+.faq-a p { font-size: 15px; color: rgba(245,240,232,0.55); line-height: 1.75; }
+
+/* ─────────────────────────────────────────
+   CTA FINAL
+───────────────────────────────────────── */
+.final-cta {
+  background: var(--ink); padding: 100px 0;
+  position: relative; overflow: hidden; text-align: center;
+}
+.final-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(212,146,14,0.08) 0%, transparent 65%);
+}
+.final-cta-content { position: relative; z-index: 1; }
+.final-cta h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: .92; color: var(--paper);
+  margin-bottom: 28px;
+}
+.final-cta h2 em { color: var(--gold2); font-style: normal; }
+.final-cta p {
+  font-size: 17px; color: rgba(245,240,232,0.55);
+  max-width: 500px; margin: 0 auto 44px;
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────
+   RODAPÉ
+───────────────────────────────────────── */
+footer {
+  background: #050507;
+  padding: 40px 28px; text-align: center;
+  border-top: 1px solid var(--line);
+}
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.2); line-height: 1.8;
+}
+footer p a { color: var(--gold); text-decoration: none; }
+
+/* ─────────────────────────────────────────
+   SEÇÃO HEADLINE HELPER
+───────────────────────────────────────── */
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-eyebrow::after {
+  content: ''; flex: 1; max-width: 80px;
+  height: 1px; background: var(--line2);
+}
+.section-h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 6.5vw, 72px);
+  line-height: .9; color: var(--paper); margin-bottom: 20px;
+}
+.section-h2 em { color: var(--gold2); font-style: normal; }
+.section-lead {
+  font-size: 16px; color: rgba(245,240,232,0.5);
+  max-width: 560px; font-style: italic; line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────
+   ANIMAÇÕES
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────────────────
+   RESPONSIVO
+───────────────────────────────────────── */
+@media (max-width: 640px) {
+  .problem-grid  { grid-template-columns: 1fr; }
+  .for-who-grid  { grid-template-columns: 1fr; }
+  .book-chapters { grid-template-columns: 1fr; }
+  .guarantee-inner { flex-direction: column; padding: 32px; }
+  .offer-box { padding: 40px 24px; }
+  .btn-offer { padding: 18px 36px; font-size: 18px; }
+  .comp-table { font-size: 12px; }
+  .comp-table th, .comp-table td { padding: 12px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ STICKY BAR ════ -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="brand">DESPERTE SUA MENTE</div>
+  <button class="cta-mini" onclick="document.getElementById('oferta').scrollIntoView({behavior:'smooth'})">
+    QUERO POR R$19,90
+  </button>
+</div>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="topo">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-line-top"></div>
+
+  <div class="container hero-content">
+    <div class="hero-eyebrow">Ebook Digital · Acesso Imediato · 2026</div>
+    <h1 class="hero-headline">
+      DESPERTE<br>
+      <span class="outline">SUA</span><br>
+      <span class="gold-word">MENTE</span>
+    </h1>
+    <p class="hero-sub">
+      O guia conceitual e prático que vai transformar a sua relação com a Inteligência Artificial — mesmo que você nunca tenha programado uma linha de código na vida.
+    </p>
+    <div class="hero-divider"></div>
+    <div class="hero-proof">
+      <div class="hero-proof-item">8 Capítulos Completos</div>
+      <div class="hero-proof-item">40 Prompts Prontos</div>
+      <div class="hero-proof-item">Garantia de 7 Dias</div>
+      <div class="hero-proof-item">Acesso Imediato</div>
+    </div>
+    <div class="hero-cta-block">
+      <a href="#oferta" class="btn-primary">QUERO MEU EBOOK AGORA</a>
+      <span class="btn-sub">apenas R$19,90 · hotmart &amp; kiwify · acesso em segundos</span>
+    </div>
+  </div>
+  <div class="hero-scroll">rolar</div>
+</section>
+
+<!-- ════ PROBLEMA ════ -->
+<section class="problem reveal" id="problema">
+  <div class="container">
+    <div class="section-eyebrow">O Problema</div>
+    <div class="problem-quote">
+      "Todo mundo fala sobre IA.<br>
+      Você ouve, balança a cabeça.<br>
+      Mas se alguém perguntar o que é — <em>o que você responderia?</em>"
+    </div>
+    <p style="font-size:16px;color:rgba(245,240,232,0.6);line-height:1.8;max-width:640px;">
+      Não é sua culpa. Os materiais disponíveis sobre IA são ou técnicos demais — cheios de fórmulas e jargão — ou superficiais demais — listinha de ferramentas que não explica nada. Você fica no meio: sabe o nome das coisas, mas não entende como funcionam. E isso tem um custo.
+    </p>
+    <div class="problem-grid" style="margin-top:48px;">
+      <div class="problem-card reveal">
+        <span class="icon">😓</span>
+        <h3>Você usa IA todo dia sem perceber</h3>
+        <p>Spotify, Maps, iFood, filtro de foto. Tudo isso é IA. Você consome sem entender — e isso te coloca na posição de usuário passivo da tecnologia que está redesenhando o mundo.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="icon">⏰</span>
+        <h3>O mercado não vai esperar você decidir</h3>
+        <p>Quem entende IA já está trabalhando menos horas, produzindo mais e tomando decisões melhores. Cada mês sem entender é um mês de desvantagem acumulada.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="icon">🤯</span>
+        <h3>Informação demais, clareza de menos</h3>
+        <p>Você já tentou aprender pelo YouTube, pelo TikTok, por artigos. Mas nada conecta o suficiente para dar aquela sensação de "entendi de verdade". É fragmentado.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="icon">💸</span>
+        <h3>Cursos caros que pedem meses do seu tempo</h3>
+        <p>Você não precisa de um curso de 40 horas para entender o suficiente para usar bem a IA. Você precisa de um guia direto, bem escrito, que respeite o seu tempo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SOLUÇÃO ════ -->
+<section class="solution" id="solucao">
+  <div class="container">
+    <div class="solution-label">A Solução</div>
+    <h2 class="solution-headline">
+      UM GUIA QUE<br>EXPLICA DE <em>VERDADE</em>
+    </h2>
+    <div class="solution-body reveal">
+      <p>
+        <strong>Desperte Sua Mente</strong> foi criado para pessoas que não têm formação técnica, mas têm inteligência e curiosidade suficientes para entender qualquer coisa quando alguém se dá ao trabalho de explicar direito.
+      </p>
+      <p>
+        Em 8 capítulos e 2 bônus exclusivos, você vai passar de <em>"ouvi falar"</em> para <strong>"eu entendo, eu uso, eu decido com base nisso"</strong> — e ainda sai com 40 prompts prontos para aplicar imediatamente no seu trabalho e na sua vida.
+      </p>
+      <p>
+        Sem programação. Sem fórmulas. Sem jargão. Só o que você precisa entender para não ficar para trás.
+      </p>
+    </div>
+
+    <div class="book-mockup reveal">
+      <div class="book-mockup-title"><em>Desperte Sua Mente</em></div>
+      <div class="book-mockup-sub">O guia conceitual e prático de Inteligência Artificial · Edição 2026</div>
+      <div class="book-chapters">
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 01</span>
+          <span class="book-chapter-title">O Que é, Afinal, Inteligência Artificial?</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 02</span>
+          <span class="book-chapter-title">Como uma Máquina Aprende?</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 03</span>
+          <span class="book-chapter-title">As Linguagens do Pensamento Artificial</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 04</span>
+          <span class="book-chapter-title">A Arte de Conversar com a IA</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 05</span>
+          <span class="book-chapter-title">O Ecossistema das Ferramentas</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 06</span>
+          <span class="book-chapter-title">IA no Seu Dia a Dia e no Seu Negócio</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 07</span>
+          <span class="book-chapter-title">O Lado Sombrio: Ética, Vieses e Limites</span>
+        </div>
+        <div class="book-chapter">
+          <span class="book-chapter-num">CAP 08</span>
+          <span class="book-chapter-title">O Futuro é Agora — E o Que Vem Depois</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ O QUE VOCÊ VAI APRENDER ════ -->
+<section class="learn" id="aprenda">
+  <div class="container-wide">
+    <div class="container">
+      <div class="section-eyebrow">O Que Você Vai Conquistar</div>
+      <h2 class="section-h2">RESULTADOS <em>REAIS</em></h2>
+      <p class="section-lead">Não são tópicos. São transformações concretas que você vai notar no dia seguinte à leitura.</p>
+    </div>
+    <div class="learn-grid reveal">
+      <div class="learn-card">
+        <span class="learn-icon">🧠</span>
+        <div class="learn-title">Entender o que todo mundo fala</div>
+        <div class="learn-desc">Nunca mais balançar a cabeça fingindo que entende. Você vai saber explicar o que é IA, como funciona e por que importa — para qualquer pessoa.</div>
+      </div>
+      <div class="learn-card">
+        <span class="learn-icon">⚡</span>
+        <div class="learn-title">Usar IA com resultado real</div>
+        <div class="learn-desc">Com os 40 prompts prontos do bônus, você sai da teoria direto para a prática — no mesmo dia que comprar. Zero curva de aprendizado.</div>
+      </div>
+      <div class="learn-card">
+        <span class="learn-icon">🎯</span>
+        <div class="learn-title">Dar comandos que funcionam</div>
+        <div class="learn-desc">Aprender a "conversar" com a IA da forma certa muda completamente os resultados que você obtém. A diferença entre um pedido bem feito e um mal feito é enorme — e você vai dominar isso.</div>
+      </div>
+      <div class="learn-card">
+        <span class="learn-icon">🛡️</span>
+        <div class="learn-title">Saber quando não confiar</div>
+        <div class="learn-desc">A IA pode inventar informações com total confiança — e você precisa saber disso para não cair em erros. Este é o capítulo que nenhum outro guia tem, e é um dos mais importantes.</div>
+      </div>
+      <div class="learn-card">
+        <span class="learn-icon">🔭</span>
+        <div class="learn-title">Ver o futuro antes dos outros</div>
+        <div class="learn-desc">Entender as tendências dos próximos 3–5 anos te posiciona à frente na carreira e nos negócios. Quem entende, antecipa.</div>
+      </div>
+      <div class="learn-card">
+        <span class="learn-icon">🚀</span>
+        <div class="learn-title">Trabalhar menos, produzir mais</div>
+        <div class="learn-desc">O capítulo 6 te ensina a identificar quais tarefas da sua rotina a IA pode fazer por você — com um método simples de 3 perguntas que qualquer pessoa consegue aplicar no mesmo dia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PULL QUOTE ════ -->
+<div class="pull-quote reveal">
+  <div class="pull-quote-text">
+    "A IA não vai substituir pessoas. Mas as pessoas que usam IA vão substituir as que não usam."
+  </div>
+</div>
+
+<!-- ════ BÔNUS ════ -->
+<section class="bonus" id="bonus">
+  <div class="container">
+    <div class="section-eyebrow">Bônus Exclusivos</div>
+    <h2 class="section-h2">MAIS DO QUE<br>UM <em>EBOOK</em></h2>
+    <p class="section-lead">Dois bônus que transformam a leitura em resultado imediato.</p>
+
+    <div style="margin-top:48px;">
+      <div class="bonus-block reveal">
+        <span class="bonus-tag">✦ Bônus 1 — Valor: R$47</span>
+        <div class="bonus-title">40 Prompts Prontos para <em>Usar Hoje</em></div>
+        <div class="bonus-desc">
+          40 prompts organizados por perfil de comprador — para que você se sinta representado e saia aplicando no mesmo dia. Copie, cole e veja a IA trabalhar por você.
+        </div>
+        <div class="bonus-profiles">
+          <span class="bonus-profile">💼 Empreendedor</span>
+          <span class="bonus-profile">🎥 Criador de Conteúdo</span>
+          <span class="bonus-profile">📚 Estudante</span>
+          <span class="bonus-profile">🌱 Saúde e Bem-Estar</span>
+          <span class="bonus-profile">🏫 Educador</span>
+          <span class="bonus-profile">💰 Finanças</span>
+          <span class="bonus-profile">👨‍👩‍👧 Pais e Mães</span>
+          <span class="bonus-profile">✍️ Escritores</span>
+          <span class="bonus-profile">💻 Tecnologia</span>
+        </div>
+      </div>
+
+      <div class="bonus-block reveal">
+        <span class="bonus-tag">✦ Bônus 2 — Valor: R$27</span>
+        <div class="bonus-title">Glossário Essencial da <em>IA</em> + Recursos Recomendados</div>
+        <div class="bonus-desc">
+          19 termos que você vai ouvir com frequência — explicados em linguagem simples, sem jargão. Mais uma curadoria de livros, podcasts e cursos gratuitos para quem quer continuar aprendendo no próprio ritmo.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;padding:20px 24px;background:rgba(212,146,14,0.07);border:1px solid var(--line2);text-align:center;" class="reveal">
+      <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(245,240,232,0.4);text-transform:uppercase;">
+        Valor total dos bônus: R$74 · Incluídos gratuitamente com o ebook
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PARA QUEM É ════ -->
+<section class="for-who" id="para-quem">
+  <div class="container">
+    <div class="section-eyebrow">Para Quem é Este Ebook</div>
+    <h2 class="section-h2">ESTE LIVRO É<br>PARA <em>VOCÊ</em> SE…</h2>
+
+    <div class="for-who-grid reveal">
+      <div class="for-item">
+        <span class="for-icon">😰</span>
+        <div class="for-text">
+          <h4>Você ouve sobre IA todo dia e sente que está ficando para trás</h4>
+          <p>Esse livro vai te dar a base que você precisa para parar de se sentir perdido nessa conversa.</p>
+        </div>
+      </div>
+      <div class="for-item">
+        <span class="for-icon">👩‍💼</span>
+        <div class="for-text">
+          <h4>Você é empreendedor e quer usar IA para crescer o negócio</h4>
+          <p>Tem uma seção inteira dedicada a aplicações práticas no negócio — com exemplos reais e prompts prontos para usar.</p>
+        </div>
+      </div>
+      <div class="for-item">
+        <span class="for-icon">🎥</span>
+        <div class="for-text">
+          <h4>Você cria conteúdo e quer produzir mais com menos esforço</h4>
+          <p>Os 40 prompts do bônus têm uma seção inteira para criadores. Roteiros, legendas, ganchos.</p>
+        </div>
+      </div>
+      <div class="for-item">
+        <span class="for-icon">📖</span>
+        <div class="for-text">
+          <h4>Você é curioso e quer entender de verdade, não só usar</h4>
+          <p>Este livro explica o porquê. Por que a IA funciona, por que às vezes falha, por que importa.</p>
+        </div>
+      </div>
+      <div class="for-item">
+        <span class="for-icon">👨‍👩‍👧</span>
+        <div class="for-text">
+          <h4>Você é pai, mãe ou educador e quer entender o que os filhos estão usando</h4>
+          <p>O capítulo de ética e o glossário foram escritos pensando nessa conversa com as próximas gerações.</p>
+        </div>
+      </div>
+      <div class="for-item">
+        <span class="for-icon">💼</span>
+        <div class="for-text">
+          <h4>Você é profissional que quer se destacar no mercado</h4>
+          <p>Entender IA virou diferencial competitivo real. Quem entende avança. Quem ignora, estagna.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="not-for reveal">
+      <h3>Este ebook não é para você se…</h3>
+      <ul>
+        <li>Você quer aprender a programar ou construir sistemas de IA do zero</li>
+        <li>Você já é desenvolvedor ou cientista de dados buscando conteúdo avançado</li>
+        <li>Você quer apenas uma listinha de ferramentas sem entender o que está usando</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════ DIFERENCIAL ════ -->
+<section class="diferencial" id="diferencial">
+  <div class="container">
+    <div class="section-eyebrow">Por Que Este e Não Outro</div>
+    <h2 class="section-h2">O QUE NOS<br><em>DIFERENCIA</em></h2>
+    <p class="section-lead">Pesquisamos os principais materiais sobre IA para iniciantes disponíveis hoje. O resultado:</p>
+
+    <div class="reveal" style="overflow-x:auto;margin-top:48px;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>Outros Guias</th>
+            <th>Desperte Sua Mente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Explica o porquê funciona</td>
+            <td><span class="cross">✕</span> Só lista ferramentas</td>
+            <td><span class="check">✓</span> Explica de forma simples e visual</td>
+          </tr>
+          <tr>
+            <td>Capítulo sobre ética e riscos</td>
+            <td><span class="cross">✕</span> Ausente em 100%</td>
+            <td><span class="check">✓</span> Cap. 7 completo</td>
+          </tr>
+          <tr>
+            <td>Prompts por perfil de comprador</td>
+            <td><span class="cross">✕</span> Genérico ou nenhum</td>
+            <td><span class="check">✓</span> 40 prompts por nicho</td>
+          </tr>
+          <tr>
+            <td>Alucinações e quando não confiar</td>
+            <td><span class="cross">✕</span> Não aborda</td>
+            <td><span class="check">✓</span> Explicado com exemplos do dia a dia</td>
+          </tr>
+          <tr>
+            <td>Design editorial premium</td>
+            <td><span class="cross">✕</span> PDF genérico</td>
+            <td><span class="check">✓</span> Experiência de leitura real</td>
+          </tr>
+          <tr>
+            <td>Linguagem sem jargão técnico</td>
+            <td>⚠️ Parcialmente</td>
+            <td><span class="check">✓</span> Analogias em todo capítulo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════ OFERTA ════ -->
+<section class="offer" id="oferta">
+  <div class="container">
+    <div class="offer-box reveal">
+      <div class="offer-box-top"></div>
+      <div class="offer-content">
+        <span class="offer-eyebrow">✦ Oferta Completa · Acesso Imediato ✦</span>
+        <div class="offer-title">
+          Tudo que você precisa para<br>
+          entender IA de <em>uma vez por todas</em>
+        </div>
+
+        <div class="offer-includes">
+          <div class="offer-item">
+            <span class="offer-item-icon">📖</span>
+            <div class="offer-item-text">
+              <strong>Ebook Completo — Desperte Sua Mente</strong>
+              <span>8 capítulos · leitura de 1 fim de semana · acesso para sempre</span>
+            </div>
+          </div>
+          <div class="offer-item">
+            <span class="offer-item-icon">⚡</span>
+            <div class="offer-item-text">
+              <strong>Bônus 1 — 40 Prompts Prontos por Perfil</strong>
+              <span>9 categorias · use no mesmo dia · copie e cole</span>
+            </div>
+          </div>
+          <div class="offer-item">
+            <span class="offer-item-icon">📚</span>
+            <div class="offer-item-text">
+              <strong>Bônus 2 — Glossário + Recursos Recomendados</strong>
+              <span>19 termos essenciais · curadoria de livros e podcasts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-block">
+          <span class="price-was">Valor total: R$97,00</span>
+          <span class="price-main">R$19,90</span>
+          <span class="price-note">Pagamento único · Sem mensalidade · Acesso vitalício</span>
+        </div>
+
+        <a href="https://pay.hotmart.com/F106109175U" class="btn-offer" id="btnComprar">
+          QUERO MEU EBOOK AGORA →
+        </a>
+
+        <div class="offer-guarantee">
+          Garantia incondicional de 7 dias · Sem burocracia
+        </div>
+
+        <div class="offer-platforms">
+          <span class="platform-badge">Hotmart</span>
+          <span class="platform-badge">Kiwify</span>
+          <span class="platform-badge">Cartão · Pix · Boleto</span>
+          <span class="platform-badge">Acesso em Segundos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ GARANTIA ════ -->
+<section class="guarantee">
+  <div class="container">
+    <div class="guarantee-inner reveal">
+      <div class="guarantee-icon">🛡️</div>
+      <div class="guarantee-text">
+        <h2>Garantia <em>Incondicional</em> de 7 Dias</h2>
+        <p>
+          Leu o ebook e não sentiu que entende IA melhor do que antes? <strong>Devolvo cada centavo. Sem pergunta, sem burocracia, sem julgamento.</strong>
+        </p>
+        <p style="margin-top:14px;">
+          Você tem 7 dias para ler, aplicar e decidir. O risco é <strong>zero</strong> — é todo nosso. Essa garantia existe porque temos certeza de que você vai terminar o livro diferente de quando começou.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-eyebrow">Dúvidas Frequentes</div>
+    <h2 class="section-h2">AINDA TEM<br><em>DÚVIDAS?</em></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Preciso saber programar para aproveitar o ebook?</div>
+        <div class="faq-a"><p>Absolutamente não. O ebook foi escrito especificamente para quem não tem formação técnica. Usamos analogias do cotidiano em cada capítulo para garantir que qualquer pessoa curiosa consiga entender.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Em quanto tempo vou conseguir ler?</div>
+        <div class="faq-a"><p>O ebook foi projetado para ser lido em 1 fim de semana tranquilo. Cada capítulo tem entre 20 e 40 minutos de leitura. Mas você pode ler no seu ritmo — o acesso é vitalício.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Como vou receber o ebook após a compra?</div>
+        <div class="faq-a"><p>Imediatamente após a confirmação do pagamento, você recebe um e-mail com o link de acesso. O arquivo fica disponível na plataforma (Hotmart ou Kiwify) para baixar e acessar quando quiser.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">O ebook fica desatualizado rapidamente?</div>
+        <div class="faq-a"><p>Os capítulos que explicam como a IA funciona, como falar com ela do jeito certo, ética e os fundamentos — esses não ficam desatualizados, porque ensinam os princípios que estão por baixo de tudo. O que pode mudar são os nomes das ferramentas, não o raciocínio para usá-las.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">E se eu não gostar? Tem como pedir reembolso?</div>
+        <div class="faq-a"><p>Sim, com total tranquilidade. Você tem 7 dias de garantia incondicional. Se por qualquer motivo não gostar — ou simplesmente mudar de ideia — basta solicitar o reembolso diretamente na plataforma e devolvemos 100% do valor pago.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Posso acessar pelo celular?</div>
+        <div class="faq-a"><p>Sim. O ebook está em formato digital otimizado para leitura em qualquer dispositivo — celular, tablet, computador. Você acessa pela plataforma ou baixa o arquivo para ler offline quando quiser.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA FINAL ════ -->
+<section class="final-cta">
+  <div class="container final-cta-content">
+    <h2>A IA NÃO VAI<br>TE <em>ESPERAR</em>.</h2>
+    <p>Você já sabe que precisa entender isso. A única diferença entre hoje e amanhã é a decisão.</p>
+    <a href="#oferta" class="btn-offer">
+      DESPERTE SUA MENTE — R$19,90
+    </a>
+    <div style="margin-top:20px;">
+      <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(245,240,232,0.25);text-transform:uppercase;">
+        Acesso imediato · Garantia de 7 dias · Hotmart &amp; Kiwify
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ════ RODAPÉ ════ -->
+<footer>
+  <p>
+    <strong style="color:rgba(245,240,232,0.4);">DESPERTE SUA MENTE</strong> · Ebook Digital · Edição 2026<br>
+    <span style="font-size:10px;">
+      Dúvidas? <a href="mailto:contato@despertesua mente.com.br">contato@despertesua mente.com.br</a> &nbsp;·&nbsp;
+      <a href="#">Política de Privacidade</a> &nbsp;·&nbsp;
+      <a href="#">Termos de Uso</a>
+    </span>
+  </p>
+</footer>
+
+<script>
+// ── Sticky bar
+const stickyBar = document.getElementById('stickyBar');
+window.addEventListener('scroll', () => {
+  stickyBar.classList.toggle('visible', window.scrollY > 600);
+});
+
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ── FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ── Smooth scroll para âncoras
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
